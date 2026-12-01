@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>To-Do List App | Cynthia Muli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <a href="../../index.html" class="back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  <h1>To-Do <span>List</span></h1>
+  <p class="subtitle">Add tasks, mark them complete, and they persist on refresh.</p>
+
+  <div class="app">
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add a new task…" maxlength="120"/>
+      <button onclick="addTask()"><i class="fas fa-plus"></i> Add</button>
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" onclick="setFilter('all', this)">All</button>
+      <button class="filter-btn" onclick="setFilter('active', this)">Active</button>
+      <button class="filter-btn" onclick="setFilter('done', this)">Completed</button>
+    </div>
+    <div class="task-list" id="taskList"></div>
+    <div class="footer-stats">
+      <span id="statsText">0 tasks</span>
+      <button class="clear-btn" onclick="clearCompleted()">Clear completed</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+:root {
+  --primary: #6c63ff;
+  --bg: #0f0f1a;
+  --card: #1e1e35;
+  --border: #2a2a4a;
+  --text: #e2e2f0;
+  --muted: #9898b8;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.back {
+  position: fixed;
+  top: 1.2rem;
+  left: 1.5rem;
+  color: var(--primary);
+  font-size: .9rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.back:hover { opacity: .8; }
+
+h1 {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+h1 span { color: var(--primary); }
+
+/* ── Calculator shell ── */
+.calculator {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 1.5rem;
+  width: 100%;
+  max-width: 340px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+}
+
+/* ── Display ── */
+.display {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  text-align: right;
+  border: 1px solid var(--border);
+}
+
+.display .expression {
+  font-size: .85rem;
+  color: var(--muted);
+  min-height: 1.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display .result {
+  font-size: 2.2rem;
+  font-weight: 300;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Keys grid ── */
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .6rem;
+}
+
+.key {
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .15s;
+  user-select: none;
+}
+.key:active { transform: scale(.94); }
+
+.key-num           { background: #252540; color: var(--text); }
+.key-num:hover     { background: #2e2e52; }
+.key-op            { background: #2a2060; color: var(--primary); }
+.key-op:hover      { background: #352888; }
+.key-eq            { background: var(--primary); color: #fff; grid-column: span 2; }
+.key-eq:hover      { background: #8f88ff; }
+.key-clear         { background: #3a1a1a; color: #ff6363; }
+.key-clear:hover   { background: #4a2020; }
+.key-sign          { background: #1a2a3a; color: #4fa8d5; }
+.key-sign:hover    { background: #1e3340; }
+.key-pct           { background: #1a2a3a; color: #4fa8d5; }
+.key-pct:hover     { background: #1e3340; }
+
+.hint {
+  color: var(--muted);
+  font-size: .78rem;
+  margin-top: 1rem;
+  text-align: center;
+}

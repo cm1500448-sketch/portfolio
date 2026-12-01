@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Quiz App | Cynthia Muli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <a href="../../index.html" class="back"><i class="fas fa-arrow-left"></i> Back to Portfolio</a>
+  <h1>Computer Science <span>Quiz</span></h1>
+  <p class="subtitle">10 questions · 20 seconds per question</p>
+
+  <div class="quiz-box" id="quizBox">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill" style="width:0%"></div>
+    </div>
+    <div class="meta">
+      <span id="questionNum">Question 1 / 10</span>
+      <span class="timer" id="timer">⏱ 20s</span>
+    </div>
+    <p class="question" id="questionText"></p>
+    <div class="options" id="optionsContainer"></div>
+    <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+      Next <i class="fas fa-arrow-right"></i>
+    </button>
+  </div>
+
+  <div id="resultsBox" style="display:none;" class="quiz-box results">
+    <h2>Quiz Complete! 🎉</h2>
+    <div class="score-circle">
+      <span class="score-num" id="scoreNum"></span>
+      <span class="score-label">/ 10</span>
+    </div>
+    <p class="result-msg" id="resultMsg"></p>
+    <p class="result-sub" id="resultSub"></p>
+    <button class="restart-btn" onclick="startQuiz()">
+      <i class="fas fa-redo"></i> Try Again
+    </button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

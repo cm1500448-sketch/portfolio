@@ -1,0 +1,187 @@
+:root {
+  --primary: #43aa8b;
+  --accent: #6c63ff;
+  --bg: #0f0f1a;
+  --card: #1e1e35;
+  --border: #2a2a4a;
+  --text: #e2e2f0;
+  --muted: #9898b8;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 1rem;
+}
+
+.back {
+  align-self: flex-start;
+  margin-bottom: 1.5rem;
+  color: var(--accent);
+  font-size: .9rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+.back:hover { opacity: .8; }
+
+h1 { font-size: 1.8rem; margin-bottom: .3rem; text-align: center; }
+h1 span { color: var(--primary); }
+
+.subtitle {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+/* ── Quiz card ── */
+.quiz-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 580px;
+}
+
+/* ── Progress bar ── */
+.progress-bar {
+  height: 6px;
+  background: var(--border);
+  border-radius: 50px;
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--primary);
+  border-radius: 50px;
+  transition: width .4s ease;
+}
+
+/* ── Meta row ── */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: .82rem;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.timer           { color: var(--primary); font-weight: 600; }
+.timer.urgent    { color: #ff6363; }
+
+/* ── Question ── */
+.question {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+/* ── Options ── */
+.options { display: flex; flex-direction: column; gap: .7rem; }
+
+.option {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .85rem 1.1rem;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+  font-size: .93rem;
+  color: var(--text);
+  transition: .2s;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+}
+.option:hover:not(:disabled) {
+  border-color: var(--primary);
+  background: #1a2a40;
+}
+
+.option .opt-letter {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: .2s;
+}
+
+.option.correct               { border-color: var(--primary); background: #0d2a1f; }
+.option.correct .opt-letter   { background: var(--primary); color: #fff; }
+.option.wrong                 { border-color: #ff6363; background: #2a0d0d; }
+.option.wrong .opt-letter     { background: #ff6363; color: #fff; }
+.option:disabled              { cursor: default; }
+
+/* ── Next button ── */
+.next-btn {
+  margin-top: 1.5rem;
+  width: 100%;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: .85rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+  display: none;
+}
+.next-btn:hover { opacity: .85; }
+
+/* ── Results ── */
+.results { text-align: center; padding: 1rem 0; }
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5rem auto;
+}
+.score-circle .score-num   { font-size: 2rem; font-weight: 700; color: var(--primary); }
+.score-circle .score-label { font-size: .75rem; color: var(--muted); }
+
+.result-msg  { font-size: 1.1rem; margin-bottom: 1rem; }
+.result-sub  { color: var(--muted); font-size: .9rem; margin-bottom: 2rem; }
+
+.restart-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: .8rem 2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s;
+}
+.restart-btn:hover { opacity: .85; }
